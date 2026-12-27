@@ -215,13 +215,18 @@ render();renderLog();renderRv();
   const app = initializeApp(firebaseConfig);
   const db = getFirestore(app);
   const dataRef = doc(db, "userdata", "main");
+  const foot = document.querySelector(".foot");
 
   // 1. Hàm đẩy dữ liệu lên Cloud mỗi khi bạn bấm sửa
   window.saveToCloud = async function(dataObj) {
+    if (!dataObj) return;
     try {
-      await setDoc(dataObj ? dataRef : dataRef, { payload: JSON.stringify(dataObj) });
+      if (foot) foot.textContent = "Đang lưu lên đám mây...";
+      await setDoc(dataRef, { payload: JSON.stringify(dataObj) });
+      if (foot) foot.textContent = "Đã đồng bộ đám mây thành công ✓";
     } catch (e) {
       console.error("Lỗi lưu Cloud:", e);
+      if (foot) foot.textContent = "Lỗi đồng bộ: " + e.message;
     }
   };
 
@@ -230,9 +235,17 @@ render();renderLog();renderRv();
     if (docSnap.exists()) {
       const cloudData = JSON.parse(docSnap.data().payload);
       window.applyCloudData(cloudData);
+      if (foot) foot.textContent = "Đã tải dữ liệu mới nhất từ đám mây ✓";
+    } else {
+      // Nếu trên Cloud chưa có dữ liệu, tự động đẩy dữ liệu hiện tại từ máy này lên
+      window.saveToCloud(S);
     }
+  }, (error) => {
+    console.error("Lỗi đọc Cloud:", error);
+    if (foot) foot.textContent = "Lỗi kết nối Firestore (kiểm tra lại Rules): " + error.message;
   });
 </script>
+
 </body>
 
 </html>
