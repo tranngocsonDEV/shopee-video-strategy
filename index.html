@@ -109,7 +109,18 @@ rv:{a:"",b:"",c:""}
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
 if(!S||!S.phases)S=JSON.parse(JSON.stringify(DEF));
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function save(){
+  try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){}
+  if(window.saveToCloud) window.saveToCloud(S);
+}
+window.applyCloudData = function(d){
+  if(d && d.phases){
+    S = d;
+        localStorage.setItem(KEY,JSON.stringify(S));
+    render(); renderLog(); renderRv();
+  }
+};
+
 const $=id=>document.getElementById(id);
 function el(tag,props,kids){const e=document.createElement(tag);Object.assign(e,props||{});(kids||[]).forEach(k=>e.append(k));return e}
 function pct(ts){return ts.length?Math.round(ts.filter(t=>t.d).length/ts.length*100):0}
@@ -188,5 +199,40 @@ box.append(ta,go);$("phases").before(box);
 };
 render();renderLog();renderRv();
 </script>
+  <script type="module">
+  import { initializeApp } from "https://gstatic.com";
+  import { getFirestore, doc, setDoc, onSnapshot } from "https://gstatic.com";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyAmCiXN_UkFzsu-wTHoO1gkwGLHb8dTNjk",
+    authDomain: "https://firebaseapp.com",
+    projectId: "shopee-video-8ee50",
+    storageBucket: "shopee-video-8ee50.firebasestorage.app",
+    messagingSenderId: "507600178413",
+    appId: "1:507600178413:web:3cfc3e365f742c291b50e4"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+  const dataRef = doc(db, "userdata", "main");
+
+  // 1. Hàm đẩy dữ liệu lên Cloud mỗi khi bạn bấm sửa
+  window.saveToCloud = async function(dataObj) {
+    try {
+      await setDoc(dataObj ? dataRef : dataRef, { payload: JSON.stringify(dataObj) });
+    } catch (e) {
+      console.error("Lỗi lưu Cloud:", e);
+    }
+  };
+
+  // 2. Tự động tải dữ liệu mới nhất khi mở trên điện thoại/máy khác
+  onSnapshot(dataRef, (docSnap) => {
+    if (docSnap.exists()) {
+      const cloudData = JSON.parse(docSnap.data().payload);
+      window.applyCloudData(cloudData);
+    }
+  });
+</script>
 </body>
+
 </html>
