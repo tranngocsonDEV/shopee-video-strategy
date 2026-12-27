@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lộ trình xây kênh Shopee Video</title>
+<meta name="claude:search" content="Bảng quy trình và kế hoạch xây kênh Shopee Video affiliate gồm các giai đoạn, checklist có thể chỉnh sửa, thanh tiến độ và nhật ký số liệu theo tuần. Dùng để theo dõi việc chọn sản phẩm, sản xuất video AI, đăng, đo lường và nhân bản. Giống một bảng Kanban hoặc roadmap tracker.">
+<style>
+:root{--bg:#faf6f2;--card:#fff;--ink:#2a2220;--mute:#8a7d77;--line:#eadfd8;--acc:#ee4d2d;--acc2:#ff9a3c;--ok:#1f9d6b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171211;--card:#231c1a;--ink:#f3ebe7;--mute:#a39690;--line:#382d29;--acc:#ff6a4a;--acc2:#ffad5c;--ok:#3ccf91}}
+:root[data-theme="dark"]{--bg:#171211;--card:#231c1a;--ink:#f3ebe7;--mute:#a39690;--line:#382d29;--acc:#ff6a4a;--acc2:#ffad5c;--ok:#3ccf91}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:20px 16px 60px}
+header{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;border-radius:20px;padding:22px 22px 18px;margin-bottom:18px}
+header h1{margin:0 0 4px;font-size:22px}
+header p{margin:0;opacity:.92;font-size:14px}
+.bar{height:10px;background:rgba(255,255,255,.3);border-radius:9px;margin-top:14px;overflow:hidden}
+.bar i{display:block;height:100%;background:#fff;border-radius:9px;transition:width .3s}
+.tot{margin-top:6px;font-size:13px;font-weight:600}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:7px 12px;font-size:13px}
+button:hover{border-color:var(--acc)}
+button.p{background:var(--acc);color:#fff;border-color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
+.ph{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.ph.done{border-color:var(--ok)}
+.hd{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px}
+.ph.done .n{background:var(--ok)}
+input[type=text],input[type=number],textarea{font:inherit;color:var(--ink);background:transparent;border:1px solid transparent;border-radius:8px;padding:4px 6px;width:100%}
+input[type=text]:hover,input[type=number]:hover,textarea:hover{border-color:var(--line)}
+input:focus,textarea:focus{outline:none;border-color:var(--acc);background:var(--bg)}
+.ttl{font-weight:700;font-size:16px}
+.goal{color:var(--mute);font-size:13px;margin:0 0 8px 36px}
+.mini{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin:0 0 8px}
+.mini i{display:block;height:100%;background:var(--ok);transition:width .3s}
+.t{display:flex;align-items:center;gap:6px}
+.t input[type=checkbox]{width:18px;height:18px;accent-color:var(--ok);flex:none}
+.t.c input[type=text]{text-decoration:line-through;color:var(--mute)}
+.x{border:none;background:none;color:var(--mute);padding:2px 6px;font-size:16px}
+.x:hover{color:var(--acc)}
+.add{margin-top:6px;font-size:12px;color:var(--mute);border-style:dashed}
+h2{font-size:17px;margin:26px 0 8px}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:16px}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px}
+th{text-align:left;font-size:12px;color:var(--mute);padding:10px 8px;border-bottom:1px solid var(--line)}
+td{padding:2px 4px;border-bottom:1px solid var(--line)}
+tfoot td{font-weight:700;padding:10px 8px;color:var(--acc)}
+.rv{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.rv div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
+.rv label{font-weight:700;font-size:13px;display:block;margin-bottom:4px}
+textarea{min-height:90px;border-color:var(--line);resize:vertical}
+.foot{color:var(--mute);font-size:12px;margin-top:22px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Lộ trình xây kênh Shopee Video</h1>
+<p>Nền tảng → Chọn sản phẩm → Sản xuất AI → Đăng → Đo lường → Nhân bản. Bấm vào chữ để sửa, tick để hoàn thành.</p>
+<div class="bar"><i id="gb" style="width:0"></i></div>
+<div class="tot" id="gt"></div>
+</header>
+<div class="tools">
+<button class="p" id="addph">+ Thêm giai đoạn</button>
+<button id="exp">Xuất JSON</button>
+<button id="imp">Nhập JSON</button>
+<button id="rst">Đặt lại mẫu</button>
+</div>
+<div class="grid" id="phases"></div>
+
+<h2>Nhật ký số liệu theo tuần</h2>
+<div class="tw"><table>
+<thead><tr><th>Tuần</th><th>Số video</th><th>Lượt xem</th><th>Click giỏ</th><th>Đơn</th><th>Hoa hồng (đ)</th><th>Ghi chú</th><th></th></tr></thead>
+<tbody id="log"></tbody>
+<tfoot><tr id="sum"></tr></tfoot>
+</table></div>
+<div style="margin-top:8px"><button id="addrow">+ Thêm tuần</button></div>
+
+<h2>Review cuối tuần</h2>
+<div class="rv" id="rv"></div>
+<h2>Nguồn học hỏi</h2>
+<div class="ph" style="font-size:13px">
+<p style="margin:0 0 8px">Số trong ngoặc vuông ở mỗi việc trỏ về nguồn bên dưới. Việc nào không có số là gợi ý của tôi, chưa có nguồn kiểm chứng.</p>
+<p style="margin:0 0 6px">[1] <a href="https://ecomobi.com/vi/shopee-video-affiliate/">Ecomobi: Shopee Video Affiliate từ A đến Z (cập nhật 2026)</a>. Nguồn của đối tác Shopee MCN, có yếu tố quảng bá.</p>
+<p style="margin:0 0 6px">[2] <a href="https://help.shopee.sg/portal/10/article/201777">Shopee Help Center: Shopee Video AI-Generated Content Guidelines (hiệu lực 6/11/2026)</a>. Đây là trang Singapore, mức phạt trên trang Việt Nam có thể khác, bạn nên đối chiếu.</p>
+<p style="margin:0 0 6px">[3] <a href="https://shopee.vn/blog/shopee-x-youtube-shopping-la-gi/">Shopee Blog: Shopee x YouTube Shopping</a>. Nêu KOL công nghệ Tony Phùng, ngành hàng điện thoại, sạc dự phòng, tai nghe, laptop.</p>
+<p style="margin:0 0 6px">[4] <a href="https://baodautu.vn/ket-hop-ke-hoach-kinh-doanh-voi-cac-cong-cu-cua-san-bi-quyet-tang-truong-cua-nha-ban-hang-shopee-d476733.html">Báo Đầu Tư: case Tùng Biker</a>. Là nhà bán đồ xe máy, không phải affiliate công nghệ, chỉ tham khảo nhịp 2-3 video mỗi ngày.</p>
+<p style="margin:0">[5] <a href="https://www.brandsvietnam.com/congdong/topic/sau-shopee-brands-x-creators-summit-2026-thuong-hieu-se-canh-tranh-bang-dieu-gi">Brands Vietnam: Shopee Brands x Creators Summit 2026</a>.</p>
+</div>
+<p class="foot">Dữ liệu lưu trong trình duyệt này. Muốn chuyển máy hoặc sao lưu thì dùng Xuất JSON.</p>
+</div>
+<script>
+const KEY="shopee-video-roadmap-v2";
+const DEF={
+phases:[
+{t:"Nền tảng và tuân thủ",g:"Mở được giỏ hàng và không bị phạt vì nội dung AI",tasks:["Đăng ký Shopee Affiliate, tài khoản Shopee cần có lịch sử hoạt động [1]","Chọn 1 ngách công nghệ hẹp (sạc, pin dự phòng, cáp, tai nghe...) và giữ nguyên 4 tuần đầu [1]","Đăng tối thiểu 5 video gốc trong 30 ngày để mở giỏ hàng [1]","Video có AI thì bật công tắc nhãn AI trước khi đăng [2]","Không watermark nền tảng khác, không reup, không dùng ảnh tĩnh ghép nhạc [1]"]},
+{t:"Chọn sản phẩm công nghệ",g:"10 sản phẩm đủ tiêu chí, thông số khớp listing",tasks:["Tiêu chí: đánh giá từ 4.5 sao, đã có lượt bán, hoa hồng cao [1]","Tìm trend bằng Top Tìm Kiếm và lọc hoa hồng trong Affiliate Dashboard [1]","Thử sản phẩm mới của shop trên 50.000 người theo dõi, ít creator tag [1]","Ghi thông số thật từ listing (công suất W, mAh, cổng) vào file sản phẩm [2]","Mỗi video chỉ gắn 1-3 sản phẩm [1]"]},
+{t:"Sản xuất video",g:"Quy trình lặp lại được, hợp quy định AI",tasks:["Chọn format: Problem-Solution, How-to, So sánh, Unboxing [1]","Công thức 3P: Problem 0-5s, Product, Proof [1]","Sản phẩm xuất hiện trong 3 giây đầu [1]","Thử song song 20-30s (format của bạn) và 30-60s (khuyến nghị nguồn [1]), so Watch Rate","Phần Proof (đo, demo) ưu tiên cảnh thật; cảnh AI chỉ minh họa, không đổi tính năng, màu, kích thước sản phẩm [1][2]","Không bịa tình huống khủng hoảng hay kết quả phóng đại [2]","Kiểm tra từ cấm trước khi xuất"]},
+{t:"Đăng và tối ưu",g:"Đăng đúng giờ, đều nhịp",tasks:["Khung giờ thử đầu tiên: 12:00-13:00 và 20:00-22:00 [1]","Nhịp 1-2 video mỗi ngày [1]","Thumbnail rõ, chữ lớn, tương phản cao [1]","Trả lời bình luận trong 30 phút đầu sau khi đăng [1]","Dùng link tracking riêng nếu đăng nhiều nền tảng [1]"]},
+{t:"Đo lường và review",g:"Sửa đúng chỗ hỏng: video hay sản phẩm",tasks:["Theo dõi 3 chỉ số: Watch Rate, CTR tag, Conversion [1]","Watch Rate dưới 30% ở 5 giây đầu: đổi hook [1]","CTR cao nhưng Conversion thấp: đổi sản phẩm, không đổi video [1]","Hoa hồng thường chờ 30-45 ngày mới rút được [1]","Kiểm tra điểm phạt, điểm tự reset đầu mỗi quý [2]"]},
+{t:"Nhân bản và mở rộng",g:"Làm nhiều hơn cái đã chứng minh hiệu quả",tasks:["Nhân bản công thức video thắng sang sản phẩm tương tự [1]","Duy trì nguồn video đều, chất lượng ổn định thay vì vài video viral [5]","Thử voucher độc quyền trong video [1]","Quan sát KOL công nghệ đăng mỗi ngày để học nhịp và nhóm hàng [3]","Cân nhắc Shopee MCN để được hỗ trợ giỏ hàng, tick vàng (nguồn là đối tác MCN, cần tự kiểm chứng) [1]"]}
+].map(p=>({t:p.t,g:p.g,tasks:p.tasks.map(x=>({x,d:false}))})),
+log:[{w:"Tuần 1",v:"",vw:"",c:"",o:"",m:"",n:""}],
+rv:{a:"",b:"",c:""}
+};
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+if(!S||!S.phases)S=JSON.parse(JSON.stringify(DEF));
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const $=id=>document.getElementById(id);
+function el(tag,props,kids){const e=document.createElement(tag);Object.assign(e,props||{});(kids||[]).forEach(k=>e.append(k));return e}
+function pct(ts){return ts.length?Math.round(ts.filter(t=>t.d).length/ts.length*100):0}
+function render(){
+const box=$("phases");box.textContent="";
+let all=0,done=0;
+S.phases.forEach((p,i)=>{
+all+=p.tasks.length;done+=p.tasks.filter(t=>t.d).length;
+const pc=pct(p.tasks);
+const card=el("div",{className:"ph"+(pc===100&&p.tasks.length?" done":"")});
+const ti=el("input",{type:"text",className:"ttl",value:p.t});ti.oninput=()=>{p.t=ti.value;save()};
+const dl=el("button",{className:"x",title:"Xóa giai đoạn",textContent:"×"});dl.onclick=()=>{if(confirm("Xóa giai đoạn này?")){S.phases.splice(i,1);save();render()}};
+card.append(el("div",{className:"hd"},[el("div",{className:"n",textContent:i+1}),ti,el("span",{textContent:pc+"%",style:"font-size:12px;color:var(--mute)"}),dl]));
+const gi=el("input",{type:"text",className:"goal",value:p.g,placeholder:"Mục tiêu giai đoạn"});gi.oninput=()=>{p.g=gi.value;save()};
+card.append(gi);
+card.append(el("div",{className:"mini"},[el("i",{style:"width:"+pc+"%"})]));
+p.tasks.forEach((t,j)=>{
+const cb=el("input",{type:"checkbox",checked:t.d});
+const tx=el("input",{type:"text",value:t.x});
+const row=el("div",{className:"t"+(t.d?" c":"")});
+cb.onchange=()=>{t.d=cb.checked;save();render()};
+tx.oninput=()=>{t.x=tx.value;save()};
+const rm=el("button",{className:"x",textContent:"×",title:"Xóa việc"});rm.onclick=()=>{p.tasks.splice(j,1);save();render()};
+row.append(cb,tx,rm);card.append(row);
+});
+const ad=el("button",{className:"add",textContent:"+ Thêm việc"});ad.onclick=()=>{p.tasks.push({x:"Việc mới",d:false});save();render()};
+card.append(ad);box.append(card);
+});
+const g=all?Math.round(done/all*100):0;
+$("gb").style.width=g+"%";$("gt").textContent="Tiến độ tổng: "+done+"/"+all+" việc ("+g+"%)";
+}
+function num(v){return parseFloat(v)||0}
+function renderLog(){
+const b=$("log");b.textContent="";
+S.log.forEach((r,i)=>{
+const tr=el("tr");
+[["w","text"],["v","number"],["vw","number"],["c","number"],["o","number"],["m","number"],["n","text"]].forEach(([k,ty])=>{
+const inp=el("input",{type:ty,value:r[k]});if(ty==="number")inp.min=0;
+inp.oninput=()=>{r[k]=inp.value;save();renderSum()};
+tr.append(el("td",{},[inp]));
+});
+const d=el("button",{className:"x",textContent:"×",title:"Xóa dòng"});d.onclick=()=>{S.log.splice(i,1);save();renderLog()};
+tr.append(el("td",{},[d]));b.append(tr);
+});
+renderSum();
+}
+function renderSum(){
+const s=k=>S.log.reduce((a,r)=>a+num(r[k]),0);
+const f=n=>n.toLocaleString("vi-VN");
+const o=s("o"),c=s("c");
+$("sum").textContent="";
+["Tổng",f(s("v")),f(s("vw")),f(c),f(o),f(s("m")),"Tỷ lệ chốt: "+(c?Math.round(o/c*1000)/10:0)+"%",""].forEach(x=>$("sum").append(el("td",{textContent:x})));
+}
+function renderRv(){
+const b=$("rv");b.textContent="";
+[["a","Giữ lại (video, sản phẩm hiệu quả)"],["b","Bỏ đi (không ra đơn, mất thời gian)"],["c","Thử tuần tới"]].forEach(([k,l])=>{
+const ta=el("textarea",{value:S.rv[k]});ta.oninput=()=>{S.rv[k]=ta.value;save()};
+b.append(el("div",{},[el("label",{textContent:l}),ta]));
+});
+}
+$("addph").onclick=()=>{S.phases.push({t:"Giai đoạn mới",g:"",tasks:[]});save();render()};
+$("addrow").onclick=()=>{S.log.push({w:"Tuần "+(S.log.length+1),v:"",vw:"",c:"",o:"",m:"",n:""});save();renderLog()};
+$("rst").onclick=()=>{if(confirm("Đặt lại toàn bộ về mẫu ban đầu? Dữ liệu hiện tại sẽ mất.")){S=JSON.parse(JSON.stringify(DEF));save();render();renderLog();renderRv()}};
+$("exp").onclick=()=>{
+const w=document.createElement("textarea");w.value=JSON.stringify(S);document.body.append(w);w.select();
+let ok=false;try{ok=document.execCommand("copy")}catch(e){}
+w.remove();
+$("exp").textContent=ok?"Đã chép JSON":"Không chép được";setTimeout(()=>$("exp").textContent="Xuất JSON",1800);
+};
+$("imp").onclick=()=>{
+const box=document.createElement("div");box.className="ph";box.style.margin="0 0 16px";
+const ta=el("textarea",{placeholder:"Dán JSON đã xuất vào đây"});
+const go=el("button",{className:"p",textContent:"Nhập",style:"margin-top:6px"});
+go.onclick=()=>{try{const d=JSON.parse(ta.value);if(!d.phases)throw 0;S=d;save();render();renderLog();renderRv();box.remove()}catch(e){go.textContent="JSON không hợp lệ"}};
+box.append(ta,go);$("phases").before(box);
+};
+render();renderLog();renderRv();
+</script>
+</body>
+</html>
