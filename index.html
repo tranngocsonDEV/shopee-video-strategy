@@ -33,12 +33,12 @@ input[type=text],input[type=number],textarea{font:inherit;color:var(--ink);backg
 input[type=text]:hover,input[type=number]:hover,textarea:hover{border-color:var(--line)}
 input:focus,textarea:focus{outline:none;border-color:var(--acc);background:var(--bg)}
 .ttl{font-weight:700;font-size:16px}
-.goal{color:var(--mute);font-size:13px;margin:0 0 8px 36px}
+.goal{color:var(--mute);font-size:13px;margin:0 0 8px 36px;width:calc(100% - 36px)}
 .mini{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin:0 0 8px}
 .mini i{display:block;height:100%;background:var(--ok);transition:width .3s}
-.t{display:flex;align-items:center;gap:6px}
-.t input[type=checkbox]{width:18px;height:18px;accent-color:var(--ok);flex:none}
-.t.c input[type=text]{text-decoration:line-through;color:var(--mute)}
+.t{display:flex;align-items:flex-start;gap:6px}
+.t input[type=checkbox]{width:18px;height:18px;accent-color:var(--ok);flex:none;margin-top:7px}
+.t.c textarea{text-decoration:line-through;color:var(--mute)}
 .x{border:none;background:none;color:var(--mute);padding:2px 6px;font-size:16px}
 .x:hover{color:var(--acc)}
 .add{margin-top:6px;font-size:12px;color:var(--mute);border-style:dashed}
@@ -52,6 +52,9 @@ tfoot td{font-weight:700;padding:10px 8px;color:var(--acc)}
 .rv div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
 .rv label{font-weight:700;font-size:13px;display:block;margin-bottom:4px}
 textarea{min-height:90px;border-color:var(--line);resize:vertical}
+textarea.g{min-height:0;resize:none;overflow:hidden;display:block;border-color:transparent;line-height:1.4;overflow-wrap:anywhere}
+textarea.g:hover{border-color:var(--line)}
+textarea.g:focus{border-color:var(--acc)}
 .foot{color:var(--mute);font-size:12px;margin-top:22px;text-align:center}
 </style>
 </head>
@@ -124,6 +127,8 @@ window.applyCloudData = function(d){
 const $=id=>document.getElementById(id);
 function el(tag,props,kids){const e=document.createElement(tag);Object.assign(e,props||{});(kids||[]).forEach(k=>e.append(k));return e}
 function pct(ts){return ts.length?Math.round(ts.filter(t=>t.d).length/ts.length*100):0}
+function fit(e){e.style.height="auto";e.style.height=(e.scrollHeight+2)+"px"}
+function ta1(cls,val,set,ph){const e=el("textarea",{className:cls+" g",value:val,rows:1,placeholder:ph||""});e.oninput=()=>{set(e.value);save();fit(e)};e.onkeydown=ev=>{if(ev.key==="Enter"){ev.preventDefault();e.blur()}};return e}
 function render(){
 const box=$("phases");box.textContent="";
 let all=0,done=0;
@@ -131,18 +136,17 @@ S.phases.forEach((p,i)=>{
 all+=p.tasks.length;done+=p.tasks.filter(t=>t.d).length;
 const pc=pct(p.tasks);
 const card=el("div",{className:"ph"+(pc===100&&p.tasks.length?" done":"")});
-const ti=el("input",{type:"text",className:"ttl",value:p.t});ti.oninput=()=>{p.t=ti.value;save()};
+const ti=ta1("ttl",p.t,v=>{p.t=v});
 const dl=el("button",{className:"x",title:"Xóa giai đoạn",textContent:"×"});dl.onclick=()=>{if(confirm("Xóa giai đoạn này?")){S.phases.splice(i,1);save();render()}};
 card.append(el("div",{className:"hd"},[el("div",{className:"n",textContent:i+1}),ti,el("span",{textContent:pc+"%",style:"font-size:12px;color:var(--mute)"}),dl]));
-const gi=el("input",{type:"text",className:"goal",value:p.g,placeholder:"Mục tiêu giai đoạn"});gi.oninput=()=>{p.g=gi.value;save()};
-card.append(gi);
+const gi=ta1("goal",p.g,v=>{p.g=v},"Mục tiêu giai đoạn");
+  card.append(gi);
 card.append(el("div",{className:"mini"},[el("i",{style:"width:"+pc+"%"})]));
 p.tasks.forEach((t,j)=>{
 const cb=el("input",{type:"checkbox",checked:t.d});
 const tx=el("input",{type:"text",value:t.x});
 const row=el("div",{className:"t"+(t.d?" c":"")});
 cb.onchange=()=>{t.d=cb.checked;save();render()};
-tx.oninput=()=>{t.x=tx.value;save()};
 const rm=el("button",{className:"x",textContent:"×",title:"Xóa việc"});rm.onclick=()=>{p.tasks.splice(j,1);save();render()};
 row.append(cb,tx,rm);card.append(row);
 });
@@ -150,7 +154,7 @@ const ad=el("button",{className:"add",textContent:"+ Thêm việc"});ad.onclick=
 card.append(ad);box.append(card);
 });
 const g=all?Math.round(done/all*100):0;
-$("gb").style.width=g+"%";$("gt").textContent="Tiến độ tổng: "+done+"/"+all+" việc ("+g+"%)";
+$("gb").style.width=g+"%";requestAnimationFrame(()=>document.querySelectorAll("textarea.g").forEach(fit));$("gt").textContent="Tiến độ tổng: "+done+"/"+all+" việc ("+g+"%)";
 }
 function num(v){return parseFloat(v)||0}
 function renderLog(){
