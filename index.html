@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lộ trình xây kênh Shopee Video</title>
-<meta name="claude:search" content="Bảng quy trình và kế hoạch xây kênh Shopee Video affiliate gồm các giai đoạn, checklist có thể chỉnh sửa, thanh tiến độ và nhật ký số liệu theo tuần. Dùng để theo dõi việc chọn sản phẩm, sản xuất video AI, đăng, đo lường và nhân bản. Giống một bảng Kanban hoặc roadmap tracker.">
 <style>
 :root{--bg:#faf6f2;--card:#fff;--ink:#2a2220;--mute:#8a7d77;--line:#eadfd8;--acc:#ee4d2d;--acc2:#ff9a3c;--ok:#1f9d6b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171211;--card:#231c1a;--ink:#f3ebe7;--mute:#a39690;--line:#382d29;--acc:#ff6a4a;--acc2:#ffad5c;--ok:#3ccf91}}
@@ -93,7 +92,7 @@ textarea.g:focus{border-color:var(--acc)}
 <p style="margin:0 0 6px">[4] <a href="https://baodautu.vn/ket-hop-ke-hoach-kinh-doanh-voi-cac-cong-cu-cua-san-bi-quyet-tang-truong-cua-nha-ban-hang-shopee-d476733.html">Báo Đầu Tư: case Tùng Biker</a>. Là nhà bán đồ xe máy, không phải affiliate công nghệ, chỉ tham khảo nhịp 2-3 video mỗi ngày.</p>
 <p style="margin:0">[5] <a href="https://www.brandsvietnam.com/congdong/topic/sau-shopee-brands-x-creators-summit-2026-thuong-hieu-se-canh-tranh-bang-dieu-gi">Brands Vietnam: Shopee Brands x Creators Summit 2026</a>.</p>
 </div>
-<p class="foot">Dữ liệu lưu trong trình duyệt này. Muốn chuyển máy hoặc sao lưu thì dùng Xuất JSON.</p>
+<p class="foot" id="foot">Đang kết nối đám mây...</p>
 </div>
 <script>
 const KEY="shopee-video-roadmap-v2";
@@ -112,23 +111,26 @@ rv:{a:"",b:"",c:""}
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
 if(!S||!S.phases)S=JSON.parse(JSON.stringify(DEF));
+window.getState=()=>S;
+let cloudTimer;
 function save(){
-  try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){}
-  if(window.saveToCloud) window.saveToCloud(S);
+  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+  clearTimeout(cloudTimer);
+  cloudTimer=setTimeout(()=>{if(window.saveToCloud)window.saveToCloud(S)},700);
 }
-window.applyCloudData = function(d){
-  if(d && d.phases){
-    S = d;
-        localStorage.setItem(KEY,JSON.stringify(S));
-    render(); renderLog(); renderRv();
+window.applyCloudData=function(d){
+  if(d&&d.phases){
+    S=d;
+    try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+    render();renderLog();renderRv();
   }
 };
-
 const $=id=>document.getElementById(id);
 function el(tag,props,kids){const e=document.createElement(tag);Object.assign(e,props||{});(kids||[]).forEach(k=>e.append(k));return e}
 function pct(ts){return ts.length?Math.round(ts.filter(t=>t.d).length/ts.length*100):0}
 function fit(e){e.style.height="auto";e.style.height=(e.scrollHeight+2)+"px"}
 function ta1(cls,val,set,ph){const e=el("textarea",{className:cls+" g",value:val,rows:1,placeholder:ph||""});e.oninput=()=>{set(e.value);save();fit(e)};e.onkeydown=ev=>{if(ev.key==="Enter"){ev.preventDefault();e.blur()}};return e}
+function fitAll(){document.querySelectorAll("textarea.g").forEach(fit)}
 function render(){
 const box=$("phases");box.textContent="";
 let all=0,done=0;
@@ -140,11 +142,11 @@ const ti=ta1("ttl",p.t,v=>{p.t=v});
 const dl=el("button",{className:"x",title:"Xóa giai đoạn",textContent:"×"});dl.onclick=()=>{if(confirm("Xóa giai đoạn này?")){S.phases.splice(i,1);save();render()}};
 card.append(el("div",{className:"hd"},[el("div",{className:"n",textContent:i+1}),ti,el("span",{textContent:pc+"%",style:"font-size:12px;color:var(--mute)"}),dl]));
 const gi=ta1("goal",p.g,v=>{p.g=v},"Mục tiêu giai đoạn");
-  card.append(gi);
+card.append(gi);
 card.append(el("div",{className:"mini"},[el("i",{style:"width:"+pc+"%"})]));
 p.tasks.forEach((t,j)=>{
 const cb=el("input",{type:"checkbox",checked:t.d});
-const tx=el("input",{type:"text",value:t.x});
+const tx=ta1("",t.x,v=>{t.x=v});
 const row=el("div",{className:"t"+(t.d?" c":"")});
 cb.onchange=()=>{t.d=cb.checked;save();render()};
 const rm=el("button",{className:"x",textContent:"×",title:"Xóa việc"});rm.onclick=()=>{p.tasks.splice(j,1);save();render()};
@@ -154,7 +156,9 @@ const ad=el("button",{className:"add",textContent:"+ Thêm việc"});ad.onclick=
 card.append(ad);box.append(card);
 });
 const g=all?Math.round(done/all*100):0;
-$("gb").style.width=g+"%";requestAnimationFrame(()=>document.querySelectorAll("textarea.g").forEach(fit));$("gt").textContent="Tiến độ tổng: "+done+"/"+all+" việc ("+g+"%)";
+$("gb").style.width=g+"%";
+$("gt").textContent="Tiến độ tổng: "+done+"/"+all+" việc ("+g+"%)";
+requestAnimationFrame(fitAll);
 }
 function num(v){return parseFloat(v)||0}
 function renderLog(){
@@ -202,54 +206,64 @@ go.onclick=()=>{try{const d=JSON.parse(ta.value);if(!d.phases)throw 0;S=d;save()
 box.append(ta,go);$("phases").before(box);
 };
 render();renderLog();renderRv();
+addEventListener("resize",fitAll);
 </script>
-  <script type="module">
-  import { initializeApp } from "https://gstatic.com";
-  import { getFirestore, doc, setDoc, onSnapshot } from "https://gstatic.com";
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-  const firebaseConfig = {
-    apiKey: "AIzaSyAmCiXN_UkFzsu-wTHoO1gkwGLHb8dTNjk",
-    authDomain: "https://firebaseapp.com",
-    projectId: "shopee-video-8ee50",
-    storageBucket: "shopee-video-8ee50.firebasestorage.app",
-    messagingSenderId: "507600178413",
-    appId: "1:507600178413:web:3cfc3e365f742c291b50e4"
-  };
+const firebaseConfig = {
+  apiKey: "AIzaSyAmCiXN_UkFzsu-wTHoO1gkwGLHb8dTNjk",
+  authDomain: "shopee-video-8ee50.firebaseapp.com",
+  projectId: "shopee-video-8ee50",
+  storageBucket: "shopee-video-8ee50.firebasestorage.app",
+  messagingSenderId: "507600178413",
+  appId: "1:507600178413:web:3cfc3e365f742c291b50e4"
+};
 
-  const app = initializeApp(firebaseConfig);
-  const db = getFirestore(app);
-  const dataRef = doc(db, "userdata", "main");
-  const foot = document.querySelector(".foot");
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const dataRef = doc(db, "userdata", "main");
+const foot = document.getElementById("foot");
+const say = t => { if (foot) foot.textContent = t; };
+let lastSent = null;
 
-  // 1. Hàm đẩy dữ liệu lên Cloud mỗi khi bạn bấm sửa
-  window.saveToCloud = async function(dataObj) {
-    if (!dataObj) return;
-    try {
-      if (foot) foot.textContent = "Đang lưu lên đám mây...";
-      await setDoc(dataRef, { payload: JSON.stringify(dataObj) });
-      if (foot) foot.textContent = "Đã đồng bộ đám mây thành công ✓";
-    } catch (e) {
-      console.error("Lỗi lưu Cloud:", e);
-      if (foot) foot.textContent = "Lỗi đồng bộ: " + e.message;
-    }
-  };
+// Đẩy dữ liệu lên Cloud (đã debounce ở hàm save)
+window.saveToCloud = async function (dataObj) {
+  if (!dataObj) return;
+  try {
+    say("Đang lưu lên đám mây...");
+    lastSent = JSON.stringify(dataObj);
+    await setDoc(dataRef, { payload: lastSent });
+    say("Đã đồng bộ đám mây ✓");
+  } catch (e) {
+    console.error("Lỗi lưu Cloud:", e);
+    say("Lỗi đồng bộ: " + e.message);
+  }
+};
 
-  // 2. Tự động tải dữ liệu mới nhất khi mở trên điện thoại/máy khác
-  onSnapshot(dataRef, (docSnap) => {
-    if (docSnap.exists()) {
-      const cloudData = JSON.parse(docSnap.data().payload);
-      window.applyCloudData(cloudData);
-      if (foot) foot.textContent = "Đã tải dữ liệu mới nhất từ đám mây ✓";
-    } else {
-      // Nếu trên Cloud chưa có dữ liệu, tự động đẩy dữ liệu hiện tại từ máy này lên
-      window.saveToCloud(S);
-    }
-  }, (error) => {
-    console.error("Lỗi đọc Cloud:", error);
-    if (foot) foot.textContent = "Lỗi kết nối Firestore (kiểm tra lại Rules): " + error.message;
-  });
+// Nhận dữ liệu từ máy khác, bỏ qua bản do chính máy này vừa gửi
+onSnapshot(dataRef, (snap) => {
+  if (snap.metadata.hasPendingWrites) return;
+  if (!snap.exists()) {
+    window.saveToCloud(window.getState());
+    return;
+  }
+  const raw = snap.data().payload;
+  if (raw === lastSent || raw === JSON.stringify(window.getState())) {
+    say("Đã đồng bộ đám mây ✓");
+    return;
+  }
+  try {
+    window.applyCloudData(JSON.parse(raw));
+    say("Đã tải dữ liệu mới nhất từ đám mây ✓");
+  } catch (e) {
+    say("Dữ liệu đám mây lỗi định dạng");
+  }
+}, (error) => {
+  console.error("Lỗi đọc Cloud:", error);
+  say("Lỗi kết nối Firestore (kiểm tra lại Rules): " + error.message);
+});
 </script>
-
 </body>
-
 </html>
